@@ -1,0 +1,50 @@
+<div class="form-group">
+    <label for="location" class="form-label">Zip code or city</label>
+    <input type="text" id="location" name="location" placeholder="53005 or Madison, WI" class="form-input" required>
+</div>
+
+<div class="form-group">
+    <label for="units" class="form-label">Temperature units</label>
+    <select id="units" name="units" class="form-input">
+        <option value="fahrenheit">Fahrenheit (&deg;F)</option>
+        <option value="celsius">Celsius (&deg;C)</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="schoolStartHour" class="form-label">School outdoor time starts</label>
+    <select id="schoolStartHour" name="schoolStartHour" class="form-input">
+        <option value="6">6 AM</option>
+        <option value="7" selected>7 AM</option>
+        <option value="8">8 AM</option>
+        <option value="9">9 AM</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="schoolEndHour" class="form-label">School outdoor time ends</label>
+    <select id="schoolEndHour" name="schoolEndHour" class="form-input">
+        <option value="14">2 PM</option>
+        <option value="15">3 PM</option>
+        <option value="16" selected>4 PM</option>
+        <option value="17">5 PM</option>
+        <option value="18">6 PM</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="shortsMinTemp" class="form-label">Shorts when feels-like is at least (leave blank for 60&deg;F / 16&deg;C)</label>
+    <input type="number" id="shortsMinTemp" name="shortsMinTemp" placeholder="60" class="form-input">
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    if (loadPluginSettings) {
+        document.getElementById('location').value = pluginSettings.location || '';
+        document.getElementById('units').value = pluginSettings.units || 'fahrenheit';
+        document.getElementById('schoolStartHour').value = pluginSettings.schoolStartHour || '7';
+        document.getElementById('schoolEndHour').value = pluginSettings.schoolEndHour || '16';
+        document.getElementById('shortsMinTemp').value = pluginSettings.shortsMinTemp || '';
+    }
+});
+</script>

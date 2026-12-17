@@ -1,0 +1,103 @@
+/* Colors follow the 6-color e-ink palette so dithering stays clean. */
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --blue: #2b3ccf;
+  --green: #2f7d3a;
+  --yellow: #f2d61e;
+  --red: #c0262d;
+  --u: 1.3vh;
+}
+
+.ca-root {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  font-family: "Jost", "DejaVu Sans", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.ca-left {
+  padding: calc(var(--u) * 3.2) calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 3.6);
+  border-right: calc(var(--u) * 0.7) solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.ca-right {
+  padding: calc(var(--u) * 3) calc(var(--u) * 3.4) calc(var(--u) * 2) calc(var(--u) * 3);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* band colors, shared by the big number, hour chips and headline */
+.band-cold { background: var(--blue);   color: var(--paper); }
+.band-mild { background: var(--green);  color: var(--paper); }
+.band-warm { background: var(--yellow); color: var(--ink); }
+.band-hot  { background: var(--red);    color: var(--paper); }
+
+.ca-location { font-size: calc(var(--u) * 4.4); font-weight: 700; line-height: 1.1; }
+.ca-day      { font-size: calc(var(--u) * 3); margin-top: calc(var(--u) * 0.6); }
+
+.ca-big {
+  margin-top: calc(var(--u) * 2.6);
+  padding: calc(var(--u) * 1.6) calc(var(--u) * 2);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.4);
+}
+.ca-big-temp  { font-size: calc(var(--u) * 11.5); font-weight: 700; line-height: 1; }
+.ca-big-unit  { font-size: calc(var(--u) * 4); font-weight: 600; }
+.ca-big-label { font-size: calc(var(--u) * 2.3); font-weight: 600; line-height: 1.15; }
+.ca-condition { font-size: calc(var(--u) * 3); font-weight: 700; margin-top: calc(var(--u) * 0.6); }
+.ca-range     { font-size: calc(var(--u) * 2.2); margin-top: calc(var(--u) * 0.6); }
+
+.ca-hourly-title {
+  margin-top: calc(var(--u) * 2.8);
+  font-size: calc(var(--u) * 2.8);
+  font-weight: 700;
+}
+.ca-hourly {
+  margin-top: calc(var(--u) * 1.2);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 1.2);
+}
+.ca-chip { padding: calc(var(--u) * 1) 0; text-align: center; }
+.ca-chip-time { font-size: calc(var(--u) * 2.6); font-weight: 600; }
+.ca-chip-temp { font-size: calc(var(--u) * 5); font-weight: 700; line-height: 1.1; }
+
+.ca-headline {
+  padding: calc(var(--u) * 1.6) calc(var(--u) * 2.2);
+  font-size: calc(var(--u) * 5.2);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ca-advice {
+  list-style: none;
+  margin: calc(var(--u) * 1.8) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 1.8);
+}
+.ca-advice li {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 13) 1fr;
+  column-gap: calc(var(--u) * 1.6);
+  align-items: baseline;
+  padding-left: calc(var(--u) * 1.4);
+  border-left: calc(var(--u) * 0.8) solid var(--ink);
+}
+.ca-item-title { font-size: calc(var(--u) * 3); font-weight: 700; }
+.ca-item-text  { font-size: calc(var(--u) * 3.1); font-weight: 500; line-height: 1.15; }
+
+/* vertical (portrait) displays: stack the panels */
+@media (orientation: portrait) {
+  .ca-root { grid-template-columns: 1fr; grid-template-rows: auto 1fr; --u: 0.8vh; }
+  .ca-left { border-right: 0; border-bottom: calc(var(--u) * 0.7) solid var(--ink); }
+}

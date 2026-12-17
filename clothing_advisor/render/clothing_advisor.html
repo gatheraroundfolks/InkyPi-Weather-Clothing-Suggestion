@@ -1,0 +1,43 @@
+{% extends "plugin.html" %}
+
+{% block content %}
+<div class="ca-root">
+  <section class="ca-left">
+    <header class="ca-place">
+      <div class="ca-location">{{ location }}</div>
+      <div class="ca-day">{{ day_label }} &middot; {{ date_str }}</div>
+    </header>
+
+    <div class="ca-big band-{{ big_band }}">
+      <div class="ca-big-temp">{{ big_temp }}&deg;<span class="ca-big-unit">{{ unit }}</span></div>
+      <div class="ca-big-meta">
+        <div class="ca-big-label">{{ big_label }}</div>
+        <div class="ca-condition">{{ condition }}</div>
+        <div class="ca-range">{{ low }}&deg; to {{ high }}&deg; at school</div>
+      </div>
+    </div>
+
+    <div class="ca-hourly-title">Feels like by hour ({{ window }})</div>
+    <div class="ca-hourly">
+      {% for h in hourly %}
+      <div class="ca-chip band-{{ h.band }}">
+        <div class="ca-chip-time">{{ h.label }}</div>
+        <div class="ca-chip-temp">{{ h.temp }}&deg;</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="ca-right">
+    <div class="ca-headline band-{{ band }}">{{ headline }}</div>
+    <ul class="ca-advice">
+      {% for item in advice %}
+      <li>
+        <span class="ca-item-title">{{ item.title }}</span>
+        <span class="ca-item-text">{{ item.text }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}
