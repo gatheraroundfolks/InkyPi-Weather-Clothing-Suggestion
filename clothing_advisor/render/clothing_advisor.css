@@ -101,3 +101,23 @@
   .ca-root { grid-template-columns: 1fr; grid-template-rows: auto 1fr; --u: 0.8vh; }
   .ca-left { border-right: 0; border-bottom: calc(var(--u) * 0.7) solid var(--ink); }
 }
+
+/* actual (air) temperature */
+.ca-big { justify-content: space-between; align-items: stretch; gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 1.2) calc(var(--u) * 1.6); }
+.ca-big-label { font-size: calc(var(--u) * 2.1); font-weight: 600; }
+.ca-big-temp { margin-top: calc(var(--u) * 0.3); white-space: nowrap; }
+.ca-actual { border-left: calc(var(--u) * 0.4) solid currentColor; padding-left: calc(var(--u) * 1.2); }
+.ca-act-temp { font-size: calc(var(--u) * 4.6); font-weight: 700; line-height: 1.1; margin-top: calc(var(--u) * 0.3); white-space: nowrap; }
+.ca-act-temp .ca-ic { width: 0.8em; height: 0.8em; vertical-align: -0.08em; }
+.ca-condition { font-size: calc(var(--u) * 2.3); margin-top: calc(var(--u) * 0.6); }
+.ca-chip-act { display: flex; justify-content: center; align-items: center; gap: 0.25em; font-size: calc(var(--u) * 1.9); font-weight: 600; }
+.ca-chip-act .ca-ic { width: 1.15em; height: 1.15em; }
+.ca-big-temp { font-size: calc(var(--u) * 10.5); }
+.ca-big-unit { font-size: calc(var(--u) * 3.6); }
+.ca-hourly-title { font-size: calc(var(--u) * 2.3); margin-top: calc(var(--u) * 2); }
+.ca-chip { padding: calc(var(--u) * 0.7) 0; }
+.ca-chip-time { font-size: calc(var(--u) * 2.1); }
+.ca-chip-temp { font-size: calc(var(--u) * 4.2); }
+.ca-left { padding-top: calc(var(--u) * 2.4); padding-right: calc(var(--u) * 2.2); }
+.ca-location { font-size: calc(var(--u) * 3.8); }
+.ca-day { font-size: calc(var(--u) * 2.5); }

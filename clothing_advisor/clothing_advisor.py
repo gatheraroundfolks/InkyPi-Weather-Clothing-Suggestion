@@ -197,7 +197,7 @@ def _fetch_forecast(lat, lon):
         "latitude": lat,
         "longitude": lon,
         "current": "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
-        "hourly": "apparent_temperature,precipitation_probability,precipitation,weather_code,wind_speed_10m",
+        "hourly": "temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,wind_speed_10m",
         "daily": "uv_index_max",
         "temperature_unit": "fahrenheit",
         "wind_speed_unit": "mph",
@@ -228,6 +228,7 @@ def _school_window(forecast, start_hour, end_hour):
             rows.append({
                 "dt": dt,
                 "feels": hourly["apparent_temperature"][i],
+                "actual": hourly["temperature_2m"][i],
                 "precip_prob": hourly["precipitation_probability"][i] or 0,
                 "precip": hourly["precipitation"][i] or 0,
                 "code": hourly["weather_code"][i] or 0,
@@ -237,6 +238,9 @@ def _school_window(forecast, start_hour, end_hour):
     if not rows:
         raise RuntimeError("No forecast hours available for the school-day window.")
 
+    for r in rows:
+        if r["actual"] is None:
+            r["actual"] = r["feels"]
     feels = [r["feels"] for r in rows]
     uv = 0
     try:
@@ -262,6 +266,8 @@ def _school_window(forecast, start_hour, end_hour):
         "uv": uv,
         "snow": any(r["code"] in SNOW_CODES for r in rows),
         "rain": any(r["code"] in RAIN_CODES for r in rows),
+        "avg_actual": sum(r["actual"] for r in rows) / len(rows),
+        "current_actual": current.get("temperature_2m") if in_window else None,
         "current_feels": current.get("apparent_temperature") if in_window else None,
         "current_code": current.get("weather_code") if in_window else None,
     }
@@ -416,7 +422,7 @@ def _build_template_params(place, data, advice, use_c, start_hour, end_hour, set
         return round((f - 32) * 5 / 9) if use_c else round(f)
 
     hourly = [
-        {"label": _fmt_hour(r["dt"]), "temp": conv(r["feels"]), "band": _band(r["feels"])}
+        {"label": _fmt_hour(r["dt"]), "temp": conv(r["feels"]), "actual": conv(r["actual"]), "band": _band(r["feels"])}
         for r in _pick_hours(data["rows"], MAX_HOURLY_POINTS)
     ]
 
@@ -426,6 +432,8 @@ def _build_template_params(place, data, advice, use_c, start_hour, end_hour, set
     else:
         big_value, big_label = data["avg"], "Feels like (school day)"
         code = data["code"]
+
+    actual_now = data["current_actual"] if data["current_actual"] is not None else data["avg_actual"]
 
     window = f"{_fmt_hour(datetime(2000, 1, 1, start_hour))}\u2013{_fmt_hour(datetime(2000, 1, 1, end_hour))}"
 
@@ -437,6 +445,7 @@ def _build_template_params(place, data, advice, use_c, start_hour, end_hour, set
         "big_temp": conv(big_value),
         "big_band": _band(big_value),
         "big_label": big_label,
+        "actual_temp": conv(actual_now),
         "condition": WMO_TEXT.get(code, "Weather"),
         "low": conv(data["low"]),
         "high": conv(data["high"]),
